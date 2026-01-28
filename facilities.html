@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facilities | Airport Resort</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f4e5c2;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow: rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent-gold: #ffd700;
+            --accent-gold-light: #2a2408;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--accent-gold);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            display: block;
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            width: 50px;
+            height: 26px;
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .theme-toggle-ball {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--bg-primary);
+        }
+
+        [data-theme="dark"] .theme-toggle-ball {
+            transform: translateX(24px);
+        }
+
+        /* Facilities Section */
+        .facilities-section {
+            padding: 8rem 5% 4rem;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .facility-card {
+            background: var(--bg-primary);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .facility-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            border-radius: 50%;
+        }
+
+        .facility-card:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px var(--shadow);
+            border-color: var(--accent-gold);
+        }
+
+        .facility-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--accent-gold-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent-gold);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .facility-card:hover .facility-icon {
+            transform: scale(1.1) rotate(10deg);
+            background: var(--accent-gold);
+            color: #000;
+        }
+
+        .facility-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .facility-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .facility-status {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.3rem 1rem;
+            background: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Highlight Section */
+        .highlight-section {
+            padding: 4rem 5%;
+            background: var(--bg-primary);
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .highlight-item {
+            padding: 2rem;
+        }
+
+        .highlight-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            font-family: 'Playfair Display', serif;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-label {
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: var(--bg-secondary);
+            padding: 3rem 5%;
+            text-align: center;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .highlight-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-crown"></i></div>
+                <div>
+                    <div class="logo-text">Airport Resort</div>
+                    <span class="logo-sub">Katunayake, Sri Lanka</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="facilities.html" class="active">Facilities</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="theme-toggle" id="themeToggle">
+                    <div class="theme-toggle-ball">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="facilities-section">
+        <div class="container">
+            <div class="page-header reveal">
+                <h1>World-Class Facilities</h1>
+                <p>Experience exceptional amenities designed for your comfort and convenience during your stay</p>
+            </div>
+
+            <div class="facilities-grid">
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <h3>Airport Shuttle</h3>
+                    <p>Complimentary 24/7 shuttle service to and from Bandaranaike International Airport</p>
+                    <span class="facility-status"><i class="fas fa-check-circle"></i> Available Now</span>
+                </div>
+
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <i class="fas fa-swimming-pool"></i>
+                    </div>
+                    <h3>Infinity Pool</h3>
+                    <p>Stunning outdoor pool with panoramic views, sun loungers, and luxury cabanas</p>
+                    <span class="facility-status"><i class="fas fa-check-circle"></i> Open 6AM - 10PM</span>
+                </div>
+
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>High-Speed WiFi</h3>
+                    <p>Complimentary fiber-optic internet throughout the resort with premium bandwidth</p>
+                    <span class="facility-status"><i class="fas fa-check-circle"></i> Free Access</span>
+                </div>
+
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Fine Dining</h3>
+                    <p>Three restaurants serving authentic Sri Lankan and international gourmet cuisine</p>
+                    <span class="facility-status"><i class="fas fa-check-circle"></i> 24 Hour Service</span>
+                </div>
+
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Fitness Center</h3>
+                    <p>State-of-the-art gym equipment, personal trainers, and yoga classes available</p>
+                    <span class="facility-status"><i class="fas fa-check-circle"></i> Open 24/7</span>
+                </div>
+
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Wellness Spa</h3>
+                    <p>Traditional Ayurvedic treatments, massages, and rejuvenation therapies</p>
+                    <span class="facility-status"><i class="fas fa-check-circle"></i> By Appointment</span>
+                </div>
+
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <h3>Pet Friendly</h3>
+                    <p>Special accommodations and amenities for your furry companions</p>
+                    <span class="facility-status"><i class="fas fa-check-circle"></i> Pet Beds Available</span>
+                </div>
+
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Free Parking</h3>
+                    <p>Secure on-site parking with 24/7 surveillance and valet service</p>
+                    <span class="facility-status"><i class="fas fa-check-circle"></i> Spaces Available</span>
+                </div>
+
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3>Concierge</h3>
+                    <p>Personal assistance for tours, transport, and local recommendations</p>
+                    <span class="facility-status"><i class="fas fa-check-circle"></i> 24/7 Service</span>
+                </div>
+
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Laundry Service</h3>
+                    <p>Same-day laundry and dry cleaning with express delivery to your room</p>
+                    <span class="facility-status"><i class="fas fa-check-circle"></i> Same Day</span>
+                </div>
+
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Business Center</h3>
+                    <p>Fully equipped meeting rooms, printing, and secretarial services</p>
+                    <span class="facility-status"><i class="fas fa-check-circle"></i> Open 8AM - 8PM</span>
+                </div>
+
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <i class="fas fa-cocktail"></i>
+                    </div>
+                    <h3>Sky Bar</h3>
+                    <p>Rooftop bar with craft cocktails, sunset views, and live music</p>
+                    <span class="facility-status"><i class="fas fa-check-circle"></i> 4PM - Midnight</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="highlight-section">
+        <div class="container">
+            <div class="highlight-grid">
+                <div class="highlight-item reveal">
+                    <span class="highlight-number">150+</span>
+                    <span class="highlight-label">Luxury Rooms</span>
+                </div>
+                <div class="highlight-item reveal">
+                    <span class="highlight-number">4.9</span>
+                    <span class="highlight-label">Guest Rating</span>
+                </div>
+                <div class="highlight-item reveal">
+                    <span class="highlight-number">24/7</span>
+                    <span class="highlight-label">Room Service</span>
+                </div>
+                <div class="highlight-item reveal">
+                    <span class="highlight-number">5min</span>
+                    <span class="highlight-label">From Airport</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Airport Resort. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            const icon = themeToggle.querySelector('i');
+            icon.className = newTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+        });
+
+        const icon = themeToggle.querySelector('i');
+        icon.className = currentTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+
+        // Scroll Reveal
+        const reveals = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 100;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Ripple Effect on Click
+        document.querySelectorAll('.facility-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                const ripple = document.createElement('div');
+                ripple.style.position = 'absolute';
+                ripple.style.width = '20px';
+                ripple.style.height = '20px';
+                ripple.style.background = 'rgba(212, 175, 55, 0.6)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s linear';
+                ripple.style.left = e.clientX - this.getBoundingClientRect().left - 10 + 'px';
+                ripple.style.top = e.clientY - this.getBoundingClientRect().top - 10 + 'px';
+                ripple.style.pointerEvents = 'none';
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(20);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Counter Animation
+        const highlightNumbers = document.querySelectorAll('.highlight-number');
+        highlightNumbers.forEach(num => {
+            const finalValue = num.textContent;
+            const isFloat = finalValue.includes('.');
+            const numericValue = parseFloat(finalValue);
+            let current = 0;
+            const increment = numericValue / 50;
+            const suffix = finalValue.replace(/[0-9.]/g, '');
+            
+            const updateCounter = () => {
+                if (current < numericValue) {
+                    current += increment;
+                    if (isFloat) {
+                        num.textContent = current.toFixed(1) + suffix;
+                    } else {
+                        num.textContent = Math.ceil(current) + suffix;
+                    }
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    num.textContent = finalValue;
+                }
+            };
+            
+            // Trigger when in view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        updateCounter();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            
+            observer.observe(num);
+        });
+    </script>
+</body>
+</html>

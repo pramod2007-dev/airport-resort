@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms & Suites | Airport Resort</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f4e5c2;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow: rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent-gold: #ffd700;
+            --accent-gold-light: #2a2408;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--accent-gold);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            display: block;
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            width: 50px;
+            height: 26px;
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .theme-toggle-ball {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--bg-primary);
+        }
+
+        [data-theme="dark"] .theme-toggle-ball {
+            transform: translateX(24px);
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, var(--accent-gold), #b8941f);
+            color: #000;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        /* Rooms Section */
+        .rooms-section {
+            padding: 8rem 5% 4rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .room-card {
+            background: var(--bg-primary);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px var(--shadow);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .room-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px var(--shadow);
+        }
+
+        .room-image-slider {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .slider-image {
+            min-width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .room-card:hover .slider-btn {
+            opacity: 1;
+        }
+
+        .slider-btn:hover {
+            background: var(--accent-gold);
+        }
+
+        .slider-btn.prev { left: 1rem; }
+        .slider-btn.next { right: 1rem; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background: var(--accent-gold);
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        .room-content {
+            padding: 2rem;
+        }
+
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .room-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .room-price {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .room-price small {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .room-desc {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .room-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .feature-item i {
+            color: var(--accent-gold);
+            width: 20px;
+        }
+
+        .room-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            flex: 1;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--accent-gold), #b8941f);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-secondary {
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: 2px solid var(--glass-border);
+            color: var(--text-primary);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-gold);
+            color: #000;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        footer {
+            background: var(--bg-secondary);
+            padding: 3rem 5%;
+            text-align: center;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .rooms-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-crown"></i></div>
+                <div>
+                    <div class="logo-text">Airport Resort</div>
+                    <span class="logo-sub">Katunayake, Sri Lanka</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+                <li><a href="rooms.html" class="active">Rooms</a></li>
+                <li><a href="facilities.html">Facilities</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="theme-toggle" id="themeToggle">
+                    <div class="theme-toggle-ball">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                </div>
+                <a href="booking.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="rooms-section">
+        <div class="container">
+            <div class="page-header">
+                <h1>Luxury Accommodations</h1>
+                <p>Each room is designed for ultimate comfort and elegance, featuring premium amenities and stunning views</p>
+            </div>
+
+            <div class="rooms-grid">
+                <!-- Standard Room -->
+                <div class="room-card">
+                    <span class="badge">Popular</span>
+                    <div class="room-image-slider">
+                        <div class="slider-container" id="slider1">
+                            <img src="https://images.unsplash.com/photo-1631049307260-da0ec9d47fdf?w=800&q=80" class="slider-image" alt="Standard Room">
+                            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80" class="slider-image" alt="Standard Room 2">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80" class="slider-image" alt="Standard Room 3">
+                        </div>
+                        <button class="slider-btn prev" onclick="slide('slider1', -1)"><i class="fas fa-chevron-left"></i></button>
+                        <button class="slider-btn next" onclick="slide('slider1', 1)"><i class="fas fa-chevron-right"></i></button>
+                        <div class="slider-dots">
+                            <span class="dot active" onclick="goToSlide('slider1', 0)"></span>
+                            <span class="dot" onclick="goToSlide('slider1', 1)"></span>
+                            <span class="dot" onclick="goToSlide('slider1', 2)"></span>
+                        </div>
+                    </div>
+                    <div class="room-content">
+                        <div class="room-header">
+                            <div>
+                                <h3 class="room-title">Standard Room</h3>
+                                <div style="color: #ffd700;">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="room-price">
+                                LKR 18,000
+                                <small>/night</small>
+                            </div>
+                        </div>
+                        <p class="room-desc">Perfect for solo travelers or couples, offering comfort and essential amenities with city views.</p>
+                        <div class="room-features">
+                            <div class="feature-item"><i class="fas fa-bed"></i> King Bed</div>
+                            <div class="feature-item"><i class="fas fa-expand"></i> 25 m²</div>
+                            <div class="feature-item"><i class="fas fa-wifi"></i> Free WiFi</div>
+                            <div class="feature-item"><i class="fas fa-snowflake"></i> A/C</div>
+                            <div class="feature-item"><i class="fas fa-tv"></i> Smart TV</div>
+                            <div class="feature-item"><i class="fas fa-mug-hot"></i> Tea/Coffee</div>
+                        </div>
+                        <div class="room-actions">
+                            <a href="booking.html?room=standard" class="btn-primary">Book This Room</a>
+                            <button class="btn-secondary"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deluxe Room -->
+                <div class="room-card">
+                    <div class="room-image-slider">
+                        <div class="slider-container" id="slider2">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80" class="slider-image" alt="Deluxe Room">
+                            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80" class="slider-image" alt="Deluxe Room 2">
+                            <img src="https://images.unsplash.com/photo-1631049307260-da0ec9d47fdf?w=800&q=80" class="slider-image" alt="Deluxe Room 3">
+                        </div>
+                        <button class="slider-btn prev" onclick="slide('slider2', -1)"><i class="fas fa-chevron-left"></i></button>
+                        <button class="slider-btn next" onclick="slide('slider2', 1)"><i class="fas fa-chevron-right"></i></button>
+                        <div class="slider-dots">
+                            <span class="dot active" onclick="goToSlide('slider2', 0)"></span>
+                            <span class="dot" onclick="goToSlide('slider2', 1)"></span>
+                            <span class="dot" onclick="goToSlide('slider2', 2)"></span>
+                        </div>
+                    </div>
+                    <div class="room-content">
+                        <div class="room-header">
+                            <div>
+                                <h3 class="room-title">Deluxe Room</h3>
+                                <div style="color: #ffd700;">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="room-price">
+                                LKR 25,000
+                                <small>/night</small>
+                            </div>
+                        </div>
+                        <p class="room-desc">Spacious elegance with pool views, premium amenities, and a private balcony.</p>
+                        <div class="room-features">
+                            <div class="feature-item"><i class="fas fa-bed"></i> King Bed</div>
+                            <div class="feature-item"><i class="fas fa-expand"></i> 35 m²</div>
+                            <div class="feature-item"><i class="fas fa-water"></i> Pool View</div>
+                            <div class="feature-item"><i class="fas fa-bath"></i> Rain Shower</div>
+                            <div class="feature-item"><i class="fas fa-concierge-bell"></i> Room Service</div>
+                            <div class="feature-item"><i class="fas fa-glass-cheers"></i> Mini Bar</div>
+                        </div>
+                        <div class="room-actions">
+                            <a href="booking.html?room=deluxe" class="btn-primary">Book This Room</a>
+                            <button class="btn-secondary"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Luxury Cabana -->
+                <div class="room-card">
+                    <span class="badge" style="background: #dc3545;">Premium</span>
+                    <div class="room-image-slider">
+                        <div class="slider-container" id="slider3">
+                            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80" class="slider-image" alt="Cabana">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80" class="slider-image" alt="Cabana 2">
+                            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80" class="slider-image" alt="Cabana 3">
+                        </div>
+                        <button class="slider-btn prev" onclick="slide('slider3', -1)"><i class="fas fa-chevron-left"></i></button>
+                        <button class="slider-btn next" onclick="slide('slider3', 1)"><i class="fas fa-chevron-right"></i></button>
+                        <div class="slider-dots">
+                            <span class="dot active" onclick="goToSlide('slider3', 0)"></span>
+                            <span class="dot" onclick="goToSlide('slider3', 1)"></span>
+                            <span class="dot" onclick="goToSlide('slider3', 2)"></span>
+                        </div>
+                    </div>
+                    <div class="room-content">
+                        <div class="room-header">
+                            <div>
+                                <h3 class="room-title">Luxury Cabana</h3>
+                                <div style="color: #ffd700;">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="room-price">
+                                LKR 45,000
+                                <small>/night</small>
+                            </div>
+                        </div>
+                        <p class="room-desc">Private garden retreat with terrace, outdoor seating, and direct pool access.</p>
+                        <div class="room-features">
+                            <div class="feature-item"><i class="fas fa-bed"></i> King Bed</div>
+                            <div class="feature-item"><i class="fas fa-expand"></i> 50 m²</div>
+                            <div class="feature-item"><i class="fas fa-tree"></i> Garden View</div>
+                            <div class="feature-item"><i class="fas fa-umbrella-beach"></i> Private Terrace</div>
+                            <div class="feature-item"><i class="fas fa-hot-tub"></i> Outdoor Bath</div>
+                            <div class="feature-item"><i class="fas fa-user-tie"></i> Butler Service</div>
+                        </div>
+                        <div class="room-actions">
+                            <a href="booking.html?room=cabana" class="btn-primary">Book This Room</a>
+                            <button class="btn-secondary"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Family Suite -->
+                <div class="room-card">
+                    <span class="badge" style="background: #28a745;">Best Value</span>
+                    <div class="room-image-slider">
+                        <div class="slider-container" id="slider4">
+                            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80" class="slider-image" alt="Family Suite">
+                            <img src="https://images.unsplash.com/photo-1631049307260-da0ec9d47fdf?w=800&q=80" class="slider-image" alt="Family Suite 2">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80" class="slider-image" alt="Family Suite 3">
+                        </div>
+                        <button class="slider-btn prev" onclick="slide('slider4', -1)"><i class="fas fa-chevron-left"></i></button>
+                        <button class="slider-btn next" onclick="slide('slider4', 1)"><i class="fas fa-chevron-right"></i></button>
+                        <div class="slider-dots">
+                            <span class="dot active" onclick="goToSlide('slider4', 0)"></span>
+                            <span class="dot" onclick="goToSlide('slider4', 1)"></span>
+                            <span class="dot" onclick="goToSlide('slider4', 2)"></span>
+                        </div>
+                    </div>
+                    <div class="room-content">
+                        <div class="room-header">
+                            <div>
+                                <h3 class="room-title">Family Suite</h3>
+                                <div style="color: #ffd700;">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="room-price">
+                                LKR 60,000
+                                <small>/night</small>
+                            </div>
+                        </div>
+                        <p class="room-desc">Two bedrooms, separate living area, perfect for families seeking luxury space.</p>
+                        <div class="room-features">
+                            <div class="feature-item"><i class="fas fa-bed"></i> 2 Bedrooms</div>
+                            <div class="feature-item"><i class="fas fa-expand"></i> 75 m²</div>
+                            <div class="feature-item"><i class="fas fa-couch"></i> Living Room</div>
+                            <div class="feature-item"><i class="fas fa-utensils"></i> Dining Area</div>
+                            <div class="feature-item"><i class="fas fa-kitchen-set"></i> Kitchenette</div>
+                            <div class="feature-item"><i class="fas fa-gamepad"></i> Kids Area</div>
+                        </div>
+                        <div class="room-actions">
+                            <a href="booking.html?room=family" class="btn-primary">Book This Room</a>
+                            <button class="btn-secondary"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Airport Resort. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            const icon = themeToggle.querySelector('i');
+            icon.className = newTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+        });
+
+        const icon = themeToggle.querySelector('i');
+        icon.className = currentTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+
+        // Image Slider Logic
+        const sliders = {};
+
+        function slide(sliderId, direction) {
+            const container = document.getElementById(sliderId);
+            if (!sliders[sliderId]) sliders[sliderId] = 0;
+            
+            const images = container.querySelectorAll('.slider-image');
+            const dots = container.parentElement.querySelectorAll('.dot');
+            
+            sliders[sliderId] += direction;
+            
+            if (sliders[sliderId] >= images.length) sliders[sliderId] = 0;
+            if (sliders[sliderId] < 0) sliders[sliderId] = images.length - 1;
+            
+            container.style.transform = `translateX(-${sliders[sliderId] * 100}%)`;
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === sliders[sliderId]);
+            });
+        }
+
+        function goToSlide(sliderId, index) {
+            const container = document.getElementById(sliderId);
+            sliders[sliderId] = index;
+            
+            const dots = container.parentElement.querySelectorAll('.dot');
+            container.style.transform = `translateX(-${index * 100}%)`;
+            
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        // Auto-slide
+        setInterval(() => {
+            ['slider1', 'slider2', 'slider3', 'slider4'].forEach(id => {
+                if (Math.random() > 0.7) slide(id, 1);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>
